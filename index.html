@@ -197,7 +197,7 @@ html[dir="rtl"] .svc:hover .svc-ic{transform:rotate(45deg)}
 .s-nav{position:absolute;bottom:12px;right:12px;display:flex;gap:6px;z-index:3}
 .s-nav button{width:36px;height:36px;border-radius:50%;background:rgba(12,12,14,.65);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;font-size:.8rem;transition:.25s}
 .s-nav button:hover{background:var(--accent);color:var(--accent-ink)}
-.s-count{position:absolute;bottom:12px;left:12px;z-index:3;font-family:var(--mono);font-size:.72rem;color:#fff;background:rgba(12,12,14,.65);backdrop-filter:blur(8px);padding:6px 10px;border-radius:999px}
+.s-count{direction:ltr;position:absolute;bottom:12px;left:12px;z-index:3;font-family:var(--mono);font-size:.72rem;color:#fff;background:rgba(12,12,14,.65);backdrop-filter:blur(8px);padding:6px 10px;border-radius:999px}
 .proj-body{padding:26px 14px 14px;display:flex;flex-direction:column;flex:1}
 .proj.feature .proj-body{padding:24px 20px}
 .proj-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
@@ -270,6 +270,7 @@ html[dir="rtl"] .cta-title{letter-spacing:0;line-height:1.2}
 .soc:hover{background:var(--accent);color:var(--accent-ink);border-color:transparent;transform:translateY(-4px)}
 footer{padding:30px 0 40px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:26px}
+.foot>span{direction:ltr;unicode-bidi:isolate}
 .to-top{display:inline-flex;align-items:center;gap:8px;color:var(--text)}
 .to-top:hover{color:var(--accent-text)}
 
