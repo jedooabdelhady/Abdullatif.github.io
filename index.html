@@ -1,720 +1,650 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abdullatif Abdelhady · Full-Stack Web Developer</title>
-<meta name="description" content="Abdullatif Abdelhady (Jedoo) builds websites, web apps, AI features and online multiplayer games, in Arabic and English.">
+<meta name="description" content="Abdullatif Abdelhady (Jedoo) is a full-stack web developer building websites, web apps and AI features for businesses, in Arabic and English.">
 <meta property="og:title" content="Abdullatif Abdelhady · Full-Stack Web Developer">
-<meta property="og:description" content="Websites, web apps, AI features and online multiplayer games, in Arabic and English.">
-<meta property="og:image" content="https://jedooabdelhady.github.io/Abdullatif.github.io/images/game_meroe.jpg">
-<meta name="theme-color" content="#0c0c0e">
+<meta property="og:description" content="Websites, web apps and AI features for businesses, in Arabic and English.">
+<meta property="og:image" content="https://jedooabdelhady.github.io/Abdullatif.github.io/images/blog1.jpg">
+<meta name="theme-color" content="#f7f6f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-/* =========================================================
-   Tokens
-   ========================================================= */
+/* ---------- tokens ---------- */
 :root{
-  --bg:#0c0c0e; --bg-2:#111114; --surface:#16161a; --surface-2:#1c1c21;
-  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
-  --text:#f3f0e8; --muted:#8e8c93; --dim:#5d5c63;
-  --accent:#d4ff3f; --accent-ink:#0c0c0e; --accent-text:#d4ff3f; --accent-soft:rgba(212,255,63,.12);
-  --pink:#ff6fb5; --sky:#6fd3ff;
-  --radius:28px; --radius-sm:16px;
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee8;
+  --text:#14161a; --muted:#5b616b; --dim:#8a9099;
+  --line:rgba(20,22,26,.10); --line-2:rgba(20,22,26,.18);
+  --accent:#1f3fd1; --accent-soft:rgba(31,63,209,.08); --accent-ink:#ffffff;
+  --ok:#1a9b62; --glow:rgba(31,63,209,.06);
+  --sans:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.2,.8,.2,1);
-  --mono:'JetBrains Mono', ui-monospace, monospace;
 }
-[data-theme="light"]{
-  --bg:#f3f0e8; --bg-2:#ece8dd; --surface:#fffdf8; --surface-2:#f7f4ec;
-  --line:rgba(17,17,17,.09); --line-2:rgba(17,17,17,.18);
-  --text:#121212; --muted:#6b6963; --dim:#a19e96;
-  --accent:#3b36ff; --accent-ink:#ffffff; --accent-text:#3b36ff; --accent-soft:rgba(59,54,255,.09);
+[data-theme="dark"]{
+  --bg:#0b1120; --surface:#111a2e; --surface-2:#16213a;
+  --text:#e7eaf1; --muted:#97a1b4; --dim:#66708a;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
+  --accent:#8aa4ff; --accent-soft:rgba(138,164,255,.10); --accent-ink:#0b1120;
+  --ok:#43d39a; --glow:rgba(138,164,255,.07);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{font-family:'Readex Pro',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;font-size:16px;
+  -webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+html[lang="ar"] body{line-height:1.85}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
-ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:var(--accent);color:var(--accent-ink)}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em}
+html[dir="rtl"] .flip{transform:scaleX(-1)}
 
-/* grain + glow */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.05;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.glow{position:fixed;width:60vw;height:60vw;max-width:900px;max-height:900px;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:-1;opacity:.16}
-.glow.g1{background:var(--accent);top:-25vw;inset-inline-end:-20vw}
-.glow.g2{background:var(--pink);bottom:-30vw;inset-inline-start:-25vw;opacity:.08}
-[data-theme="light"] .glow{opacity:.1}
+/* cursor spotlight (desktop) */
+@media (pointer:fine){
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(600px circle at var(--mx,50%) var(--my,30%),var(--glow),transparent 70%)}
+}
 
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:1001}
+/* ---------- layout ---------- */
+.shell{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 48px;
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px}
+.aside{position:sticky;top:0;height:100vh;padding:88px 0 56px;display:flex;flex-direction:column}
+.main{padding:88px 0 40px}
 
-.wrap{width:min(1240px,92vw);margin-inline:auto}
+/* ---------- aside ---------- */
+.kicker{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.kicker .sq{width:8px;height:8px;background:var(--accent);border-radius:2px}
+.name{font-size:clamp(36px,4vw,50px);line-height:1.12;font-weight:700;letter-spacing:-.02em;margin-top:22px}
+html[lang="ar"] .name{letter-spacing:0;line-height:1.3}
+.role{font-size:19px;font-weight:500;margin-top:12px}
+.tagline{color:var(--muted);margin-top:16px;max-width:400px}
+.avail{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:7px 14px 7px 12px;border:1px solid var(--line-2);
+  border-radius:999px;font-size:13.5px;font-weight:500;background:var(--surface)}
+.avail .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(26,155,98,.45)}70%{box-shadow:0 0 0 8px rgba(26,155,98,0)}100%{box-shadow:0 0 0 0 rgba(26,155,98,0)}}
 
-/* =========================================================
-   Nav (floating pill)
-   ========================================================= */
-.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:1000;width:min(1240px,92vw);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px;padding-inline-start:22px;
-  background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border:1px solid var(--line);border-radius:999px;transition:box-shadow .3s}
-.nav.scrolled{box-shadow:0 10px 40px rgba(0,0,0,.25)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em}
-.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:.95rem}
-.nav-links{display:flex;gap:4px}
-.nav-links a{padding:9px 16px;border-radius:999px;color:var(--muted);font-size:.93rem;transition:.25s}
-.nav-links a:hover{color:var(--text)}
-.nav-links a.active{color:var(--text);background:var(--surface-2)}
-.nav-tools{display:flex;align-items:center;gap:6px}
-.tool{height:40px;min-width:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;font-size:.85rem;font-weight:600;transition:.25s}
-.tool:hover{border-color:var(--line-2);background:var(--surface-2)}
-.tool.cta{background:var(--accent);color:var(--accent-ink);border-color:transparent;padding:0 18px;gap:8px;display:flex;align-items:center}
-.tool.cta:hover{filter:brightness(1.05);background:var(--accent)}
-#menu-btn{display:none}
+.side-nav{margin-top:44px;display:flex;flex-direction:column;gap:2px}
+.side-nav a{display:flex;align-items:center;gap:16px;padding:8px 0;color:var(--dim);font-size:13px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;transition:color .25s}
+html[lang="ar"] .side-nav a{letter-spacing:0;font-size:14.5px}
+.side-nav .ln{height:1px;width:32px;background:currentColor;transition:width .3s var(--ease)}
+.side-nav .n{font-family:var(--mono);font-size:11.5px;font-weight:400}
+.side-nav a:hover,.side-nav a.active{color:var(--text)}
+.side-nav a:hover .ln,.side-nav a.active .ln{width:64px}
 
-/* =========================================================
-   Generic
-   ========================================================= */
-section{padding:110px 0}
-.label{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
-html[dir="rtl"] .label{letter-spacing:0;font-family:'Readex Pro';font-size:.9rem}
-.label::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent)}
-.sec-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:50px;flex-wrap:wrap}
-.sec-title{font-size:clamp(2.2rem,5.4vw,4.4rem);font-weight:500;line-height:1.02;letter-spacing:-.035em;margin-top:14px;max-width:16ch}
-html[dir="rtl"] .sec-title{letter-spacing:0;line-height:1.25}
-.sec-title em{font-style:normal;color:var(--accent-text)}
-.sec-sub{color:var(--muted);max-width:42ch;font-size:1.05rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);position:relative;overflow:hidden}
-.spot::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--accent-soft),transparent 60%)}
-.spot:hover::after{opacity:1}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.aside-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:10px;font-size:14.5px;font-weight:600;
+  border:1px solid transparent;transition:transform .2s var(--ease),background .25s,border-color .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--line-2);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.socials{display:flex;align-items:center;gap:6px;margin-top:22px}
+.socials a,.icon-btn{width:38px;height:38px;display:grid;place-items:center;border-radius:9px;color:var(--muted);font-size:16px;
+  transition:color .2s,background .2s}
+.socials a:hover,.icon-btn:hover{color:var(--text);background:var(--surface-2)}
+.socials .sep{width:1px;height:20px;background:var(--line-2);margin:0 6px}
+.icon-btn.txt{font-family:var(--mono);font-size:12.5px;font-weight:500;width:auto;padding:0 10px}
 
-.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:1rem;transition:.3s var(--ease)}
-.btn-accent{background:var(--accent);color:var(--accent-ink)}
-.btn-accent:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px var(--accent)}
-.btn-line{border:1px solid var(--line-2)}
-.btn-line:hover{background:var(--surface-2)}
-html[dir="rtl"] .flip-rtl{transform:scaleX(-1)}
+/* ---------- mobile top bar ---------- */
+.topbar{display:none}
+.drawer{display:none}
 
-/* =========================================================
-   Hero bento
-   ========================================================= */
-.hero{padding:120px 0 40px}
-.bento{display:grid;grid-template-columns:1.55fr .95fr .9fr;grid-template-rows:auto auto;gap:14px}
-.b-intro{grid-row:span 2;padding:44px 44px 40px;display:flex;flex-direction:column;justify-content:space-between;min-height:560px}
-.b-photo{grid-row:span 2;min-height:560px}
-.b-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.05);transition:transform 1.2s var(--ease)}
-.b-photo:hover img{transform:scale(1.04)}
-.b-photo .tag{position:absolute;inset-inline:14px;bottom:14px;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.b-photo .tag strong{display:block;font-weight:600}
-.b-photo .tag span{color:var(--muted);font-size:.85rem}
-.b-photo .tag i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);flex:none}
-.b-avail,.b-stats{padding:26px}
-.b-avail{display:flex;flex-direction:column}
-.b-avail .clock{margin-top:auto}
-.b-stats .stat-list{height:100%;align-content:space-between}
-.hello{color:var(--muted);font-size:.95rem;display:flex;align-items:center;gap:10px}
-.wave{display:inline-block;animation:wave 2.4s infinite;transform-origin:70% 70%}
-@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}}
-.h1{font-size:clamp(2.6rem,6.4vw,5.4rem);font-weight:500;line-height:.98;letter-spacing:-.045em;margin:22px 0}
-html[dir="rtl"] .h1{letter-spacing:0;line-height:1.2}
-.h1 .hl{color:var(--accent-text)}
-.h1 .thin{font-weight:200}
-.role{min-height:1.7em;overflow:hidden;font-size:1.15rem;display:flex;gap:.4em;align-items:center;flex-wrap:wrap}
-.role .muted{color:var(--muted)}
-.role-word{display:inline-block;color:var(--accent-text);font-weight:500;transition:transform .45s var(--ease),opacity .45s}
-.role-word.out{transform:translateY(-100%);opacity:0}
-.role-word.pre{transform:translateY(100%);opacity:0;transition:none}
-.intro-desc{color:var(--muted);max-width:46ch;margin:18px 0 30px;font-size:1.05rem}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-.dot{width:10px;height:10px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 0 rgba(46,230,107,.6);animation:ping 2s infinite;flex:none}
-@keyframes ping{70%{box-shadow:0 0 0 12px rgba(46,230,107,0)}100%{box-shadow:0 0 0 0 rgba(46,230,107,0)}}
-.avail-top{display:flex;align-items:center;gap:10px;font-weight:600}
-.b-avail p{color:var(--muted);font-size:.92rem;margin:10px 0 20px}
-.clock{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap}
-.clock strong{font-family:var(--mono);font-size:1.7rem;font-weight:500;direction:ltr}
-.clock span{color:var(--muted);font-size:.8rem}
-.stat-list{display:grid;gap:16px}
-.stat-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}
-.stat-row:last-child{border:0;padding:0}
-.stat-row strong{font-size:2.2rem;font-weight:500;letter-spacing:-.03em;direction:ltr;line-height:1}
-.stat-row>span{color:var(--muted);font-size:.88rem;text-align:end}
+/* ---------- sections ---------- */
+section{scroll-margin-top:40px;padding-bottom:110px}
+.sec-label{display:flex;align-items:center;gap:14px;margin-bottom:32px;color:var(--muted)}
+.sec-label .n{color:var(--accent)}
+.sec-label .t{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text)}
+html[lang="ar"] .sec-label .t{letter-spacing:0;font-size:15px}
+.sec-label .rule{flex:1;height:1px;background:var(--line)}
+.sec-title{font-size:clamp(24px,2.6vw,32px);line-height:1.3;font-weight:600;letter-spacing:-.01em;margin-bottom:14px}
+html[lang="ar"] .sec-title{letter-spacing:0;line-height:1.5}
+.sec-intro{color:var(--muted);max-width:560px;margin-bottom:36px}
 
-/* marquee band */
-.band{margin-top:14px;border-radius:var(--radius);background:var(--accent);color:var(--accent-ink);overflow:hidden;padding:20px 0;direction:ltr}
-.band-track{display:flex;gap:42px;width:max-content;animation:slide 38s linear infinite;font-size:clamp(1.3rem,2.6vw,2rem);font-weight:600;letter-spacing:-.02em}
-.band-track span{display:flex;align-items:center;gap:42px;white-space:nowrap}
-.band-track span::after{content:"✦";font-size:.8em;opacity:.7}
-@keyframes slide{to{transform:translateX(-50%)}}
+/* about */
+.about{display:grid;grid-template-columns:160px 1fr;gap:32px;align-items:start}
+.portrait{width:160px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.about p{color:var(--muted)}
+.about p+p{margin-top:14px}
+.about strong{color:var(--text);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{padding:22px 0;padding-inline-start:20px;border-inline-start:1px solid var(--line)}
+.fact:first-child{border-inline-start:0;padding-inline-start:0}
+.fact b{display:block;font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-.02em;direction:ltr;text-align:start}
+.fact span{font-size:13.5px;color:var(--muted)}
+.where{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;color:var(--muted);font-size:14px}
+.where i{color:var(--accent);margin-inline-end:7px}
+.where .clock{font-family:var(--mono);color:var(--text);direction:ltr;unicode-bidi:isolate}
 
-/* =========================================================
-   Services (editorial rows)
-   ========================================================= */
-.svc-list{border-top:1px solid var(--line)}
-.svc{display:grid;grid-template-columns:90px 1fr 1.1fr 60px;align-items:center;gap:24px;padding:30px 10px;border-bottom:1px solid var(--line);position:relative;isolation:isolate;transition:padding .4s var(--ease)}
-.svc::before{content:"";position:absolute;inset:0;background:var(--surface);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease);z-index:-1;border-radius:20px}
-.svc:hover::before{transform:scaleY(1)}
-.svc:hover{padding-inline:26px}
-.svc-n{font-family:var(--mono);color:var(--dim);font-size:.9rem}
-.svc h3{font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:500;letter-spacing:-.02em}
-html[dir="rtl"] .svc h3{letter-spacing:0}
-.svc p{color:var(--muted)}
-.svc-ic{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:.35s var(--ease);justify-self:end}
-.svc:hover .svc-ic{background:var(--accent);color:var(--accent-ink);border-color:transparent;transform:rotate(-45deg)}
-html[dir="rtl"] .svc:hover .svc-ic{transform:rotate(45deg)}
-html[dir="rtl"] .svc-ic i{transform:scaleX(-1)}
-
-/* =========================================================
-   Work
-   ========================================================= */
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.chip-btn{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:.9rem;transition:.25s}
-.chip-btn:hover{color:var(--text);border-color:var(--line-2)}
-.chip-btn.active{background:var(--text);color:var(--bg);border-color:transparent}
-.chip-btn sup{font-family:var(--mono);font-size:.65rem;margin-inline-start:4px;opacity:.6}
-
-.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.proj{padding:14px;display:flex;flex-direction:column;transition:border-color .3s}
-.proj:hover{border-color:var(--line-2)}
-.proj.hide{display:none}
-.proj.feature{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:stretch}
-.browser{border-radius:18px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line);position:relative;display:flex;flex-direction:column}
-.browser-bar{height:36px;flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line);direction:ltr}
-.browser-bar i{width:10px;height:10px;border-radius:50%;flex:none}
-.browser-bar i:nth-child(1){background:#ff5f57}.browser-bar i:nth-child(2){background:#febc2e}.browser-bar i:nth-child(3){background:#28c840}
-.browser-bar .url{margin-left:12px;font-family:var(--mono);font-size:.72rem;color:var(--muted);background:var(--surface-2);padding:4px 12px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:75%}
-.screen{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
-.proj.feature .screen{aspect-ratio:auto;flex:1;min-height:340px}
-.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .6s ease,transform 1.2s var(--ease);cursor:zoom-in}
-.proj.feature .slide{object-position:center}
-.slide.on{opacity:1}
-.proj:hover .slide.on{transform:scale(1.03)}
-.s-nav{position:absolute;bottom:12px;right:12px;display:flex;gap:6px;z-index:3}
-.s-nav button{width:36px;height:36px;border-radius:50%;background:rgba(12,12,14,.65);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;font-size:.8rem;transition:.25s}
+/* work: case studies */
+.cases{display:flex;flex-direction:column;gap:28px}
+.case{border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden;
+  transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+.case:hover{border-color:var(--line-2);box-shadow:0 18px 40px -24px rgba(10,20,50,.25)}
+.media{position:relative;aspect-ratio:16/9;background:var(--surface-2);border-bottom:1px solid var(--line);overflow:hidden;cursor:zoom-in}
+.media .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .5s,transform .8s var(--ease)}
+.media .slide.on{opacity:1}
+.case:hover .media .slide.on{transform:scale(1.015)}
+.s-count{position:absolute;bottom:12px;inset-inline-start:12px;font-family:var(--mono);font-size:11.5px;padding:4px 9px;border-radius:6px;
+  background:rgba(12,16,28,.72);color:#fff;direction:ltr;backdrop-filter:blur(6px)}
+.s-nav{position:absolute;bottom:10px;inset-inline-end:10px;display:flex;gap:6px;direction:ltr}
+.s-nav button{width:32px;height:32px;border-radius:8px;background:rgba(12,16,28,.72);color:#fff;font-size:12px;display:grid;place-items:center;backdrop-filter:blur(6px)}
 .s-nav button:hover{background:var(--accent);color:var(--accent-ink)}
-.s-count{direction:ltr;position:absolute;bottom:12px;left:12px;z-index:3;font-family:var(--mono);font-size:.72rem;color:#fff;background:rgba(12,12,14,.65);backdrop-filter:blur(8px);padding:6px 10px;border-radius:999px}
-.proj-body{padding:26px 14px 14px;display:flex;flex-direction:column;flex:1}
-.proj.feature .proj-body{padding:24px 20px}
-.proj-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.proj-idx{font-family:var(--mono);font-size:.8rem;color:var(--dim);direction:ltr}
-.pill{font-size:.78rem;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font-weight:500}
-.pill.hot{background:rgba(255,111,181,.13);color:var(--pink)}
-.proj h3{font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-bottom:10px}
-html[dir="rtl"] .proj h3{letter-spacing:0;line-height:1.35}
-.proj.feature h3{font-size:clamp(2rem,3.6vw,3rem)}
-.proj p{color:var(--muted);margin-bottom:16px}
-.feats{display:grid;gap:7px;margin-bottom:18px;font-size:.95rem}
-.feats li{display:flex;gap:10px;align-items:baseline}
-.feats li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
-.stack span{font-family:var(--mono);font-size:.74rem;padding:5px 10px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;align-items:center}
-.lnk{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600;font-size:.9rem;transition:.3s var(--ease)}
-.lnk:hover{background:var(--accent);color:var(--accent-ink)}
-.lnk.ghost{background:transparent;color:var(--text);border:1px solid var(--line-2)}
-.lnk.ghost:hover{border-color:var(--accent);color:var(--accent-text);background:transparent}
-.note{font-size:.82rem;color:var(--dim);margin-top:12px;display:flex;gap:8px;align-items:center}
+.case-body{padding:28px 30px 30px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.tag.neutral{background:var(--surface-2);color:var(--muted)}
+.meta .mono{color:var(--dim)}
+.case h3{font-size:23px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
+html[lang="ar"] .case h3{letter-spacing:0}
+.case .sum{color:var(--muted);margin-top:8px}
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;padding-top:20px;border-top:1px dashed var(--line-2)}
+.cs h4{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+html[lang="ar"] .cs h4{letter-spacing:0;font-size:13.5px}
+.cs p{font-size:14.5px;color:var(--text);line-height:1.7}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.stack span{font-family:var(--mono);font-size:12px;padding:4px 9px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px}
+.lnk{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--accent)}
+.lnk i{font-size:12px;transition:transform .2s}
+.lnk:hover i{transform:translate(2px,-2px)}
+html[dir="rtl"] .lnk:hover i{transform:translate(-2px,-2px)}
+.lnk.btnish{padding:9px 16px;border-radius:9px;background:var(--accent);color:var(--accent-ink)}
+.note{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--dim);margin-top:12px}
 
-/* =========================================================
-   Skills bento
-   ========================================================= */
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.sk{padding:28px}
-.sk-ic{width:48px;height:48px;border-radius:14px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-size:1.2rem;margin-bottom:26px}
-.sk h3{font-size:1.25rem;font-weight:500;margin-bottom:16px}
-.sk p{color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{padding:6px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:.86rem}
-.sk.wide{grid-column:span 2}
-.big-ar{font-size:clamp(3rem,6vw,5rem);font-weight:600;line-height:1;letter-spacing:-.03em;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
-.big-ar .a{color:var(--accent-text)}
-.big-ar small{font-size:1rem;color:var(--muted);font-weight:400;letter-spacing:0}
+.side-h{display:flex;align-items:center;gap:14px;margin:56px 0 18px;color:var(--muted)}
+.side-h .t{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+html[lang="ar"] .side-h .t{letter-spacing:0;font-size:14.5px}
+.side-h .rule{flex:1;height:1px;background:var(--line)}
+.mini{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;border:1px solid var(--line);border-radius:14px;
+  padding:14px;background:var(--surface);transition:border-color .3s}
+.mini:hover{border-color:var(--line-2)}
+.mini .media{aspect-ratio:16/9;border:1px solid var(--line);border-radius:9px}
+.mini h3{font-size:18px;font-weight:600}
+.mini p{font-size:14.5px;color:var(--muted);margin-top:4px}
+.mini .links{margin-top:12px}
 
-/* =========================================================
-   Journey
-   ========================================================= */
-.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
-.tl-item{padding:28px 26px 30px}
-.tl-year{font-family:var(--mono);font-size:.85rem;color:var(--accent-text);display:flex;align-items:center;gap:10px;margin-bottom:40px}
-.tl-year::after{content:"";flex:1;height:1px;background:var(--line-2)}
-.tl-item h3{font-size:1.2rem;font-weight:500;margin-bottom:8px;line-height:1.35}
-.tl-item p{color:var(--muted);font-size:.94rem}
-.tl-item.now{background:var(--accent);color:var(--accent-ink);border-color:transparent}
-.tl-item.now p,.tl-item.now .tl-year{color:var(--accent-ink);opacity:.75}
-.tl-item.now .tl-year::after{background:currentColor;opacity:.4}
-.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.cert{padding:24px;display:flex;gap:18px;align-items:center;transition:border-color .3s}
-.cert.click{cursor:zoom-in}
-.cert.click:hover{border-color:var(--accent)}
-.cert-ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.3rem;background:var(--surface-2);border:1px solid var(--line);color:var(--accent-text)}
-.cert h4{font-weight:500;font-size:1.05rem;line-height:1.3}
-.cert span{color:var(--muted);font-size:.85rem}
+/* services */
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.svc{padding:26px 0 26px;border-bottom:1px solid var(--line)}
+.svc:nth-child(odd){padding-inline-end:28px}
+.svc:nth-child(even){padding-inline-start:28px;border-inline-start:1px solid var(--line)}
+.svc i{color:var(--accent);font-size:18px}
+.svc h3{font-size:17px;font-weight:600;margin-top:14px}
+.svc p{font-size:14.5px;color:var(--muted);margin-top:6px}
+.tools-grid{display:grid;grid-template-columns:140px 1fr;gap:14px 24px;margin-top:44px}
+.tools-grid dt{font-size:13px;font-weight:600;color:var(--dim);padding-top:4px}
+.tools-grid dd{display:flex;flex-wrap:wrap;gap:6px}
+.tools-grid dd span{font-family:var(--mono);font-size:12px;padding:4px 9px;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--text)}
 
-/* =========================================================
-   Contact
-   ========================================================= */
-.contact{padding:120px 0 60px}
-.cta-card{padding:clamp(36px,6vw,80px);text-align:center}
-.cta-title{font-size:clamp(2.6rem,8vw,7rem);font-weight:500;letter-spacing:-.05em;line-height:.95;margin:22px auto 26px;max-width:12ch}
-html[dir="rtl"] .cta-title{letter-spacing:0;line-height:1.2}
-.cta-title .hl{color:var(--accent-text)}
-.cta-card p{color:var(--muted);max-width:44ch;margin:0 auto 34px;font-size:1.08rem}
-.cta-card .ctas{justify-content:center}
-.socials{display:flex;justify-content:center;gap:10px;margin-top:34px}
-.soc{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-size:1.15rem;transition:.3s var(--ease)}
-.soc:hover{background:var(--accent);color:var(--accent-ink);border-color:transparent;transform:translateY(-4px)}
-footer{padding:30px 0 40px}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:26px}
+/* experience */
+.xp{display:flex;flex-direction:column}
+.xp-item{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.xp-item:last-child{border-bottom:1px solid var(--line)}
+.xp-when{font-family:var(--mono);font-size:12.5px;color:var(--dim);padding-top:4px;direction:ltr;text-align:start}
+.xp-item h3{font-size:17px;font-weight:600}
+.xp-item .org{color:var(--accent);font-size:14.5px;font-weight:500}
+.xp-item p{color:var(--muted);font-size:14.5px;margin-top:8px}
+
+/* certificates */
+.cert-main{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:30px}
+.cert-top{display:flex;gap:18px;align-items:flex-start}
+.cert-ic{width:48px;height:48px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:20px}
+.cert-top h3{font-size:20px;font-weight:600;line-height:1.35}
+.cert-top .by{font-size:14px;color:var(--muted)}
+.prog{margin-top:24px}
+.prog-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;margin-bottom:8px}
+.prog-row b{font-weight:600}
+.prog-row .mono{color:var(--muted);direction:ltr}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--accent);transition:width 1.2s var(--ease)}
+.in .bar i{width:var(--w)}
+.courses{list-style:none;margin-top:22px;display:flex;flex-direction:column}
+.courses li{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:15px}
+.courses .ci{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--ok);color:#fff}
+.courses li.now .ci{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+.courses .cn{flex:1;direction:ltr;text-align:start;unicode-bidi:isolate}
+.courses .st{font-size:12.5px;color:var(--dim)}
+.courses li.now .st{color:var(--accent);font-weight:600}
+.cert-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.cert-sm{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--surface);transition:border-color .3s}
+button.cert-sm{text-align:start;width:100%}
+.cert-sm:hover{border-color:var(--line-2)}
+.cert-sm h4{font-size:15.5px;font-weight:600}
+.cert-sm span{font-size:13px;color:var(--muted)}
+.cert-sm .view{color:var(--accent);font-weight:600}
+
+/* contact */
+.contact{border-radius:20px;padding:48px 44px;background:var(--text);color:var(--bg)}
+.contact .mono{opacity:.6}
+.contact h2{font-size:clamp(28px,3.4vw,40px);line-height:1.2;font-weight:600;letter-spacing:-.02em;margin-top:14px}
+html[lang="ar"] .contact h2{letter-spacing:0;line-height:1.45}
+.contact p{opacity:.72;margin-top:14px;max-width:460px}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.contact .btn-primary{background:var(--bg);color:var(--text)}
+.contact .btn-ghost{background:transparent;border-color:rgba(127,127,127,.45);color:var(--bg)}
+.contact .btn-ghost:hover{border-color:var(--bg);color:var(--bg)}
+.contact .alt{display:flex;flex-wrap:wrap;gap:20px;margin-top:28px;font-size:14px;opacity:.8}
+.contact .alt a{display:inline-flex;gap:8px;align-items:center}
+.contact .alt a:hover{opacity:1;text-decoration:underline}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;font-size:13px;color:var(--dim)}
 .foot>span{direction:ltr;unicode-bidi:isolate}
-.to-top{display:inline-flex;align-items:center;gap:8px;color:var(--text)}
-.to-top:hover{color:var(--accent-text)}
 
-/* =========================================================
-   Lightbox
-   ========================================================= */
-.lb{position:fixed;inset:0;z-index:2000;background:rgba(6,6,8,.94);display:none;align-items:center;justify-content:center;direction:ltr}
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.avail .dot{animation:none}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,9,18,.9);display:none;align-items:center;justify-content:center;padding:4vw}
 .lb.open{display:flex}
-.lb img{max-width:90vw;max-height:84vh;border-radius:14px;object-fit:contain}
-.lb-btn{position:absolute;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1.1rem;display:grid;place-items:center;transition:.25s}
-.lb-btn:hover{background:var(--accent);color:var(--accent-ink)}
-.lb-close{top:22px;right:22px}
-.lb-prev{left:22px;top:50%;transform:translateY(-50%)}
-.lb-next{right:22px;top:50%;transform:translateY(-50%)}
+.lb img{max-width:100%;max-height:88vh;border-radius:10px}
+.lb button{position:absolute;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:16px;display:grid;place-items:center}
+.lb button:hover{background:rgba(255,255,255,.2)}
+.lb .x{top:20px;right:20px}.lb .p{left:20px;top:50%}.lb .nx{right:20px;top:50%}
 
-/* =========================================================
-   Responsive
-   ========================================================= */
-@media (max-width:1100px){
-  .bento{grid-template-columns:1.3fr 1fr}
-  .b-intro{grid-column:1/-1;grid-row:auto;min-height:0}
-  .b-photo{grid-row:span 2;min-height:440px}
-  .skills{grid-template-columns:repeat(2,1fr)}
-  .tl{grid-template-columns:repeat(2,1fr)}
-  .certs{grid-template-columns:1fr}
-  .proj.feature{grid-template-columns:1fr}
-  .proj.feature .screen{aspect-ratio:16/9;min-height:0;flex:none}
+/* ---------- responsive ---------- */
+@media (max-width:1023px){
+  .shell{display:block;padding:0 22px}
+  .aside{position:static;height:auto;padding:96px 0 64px}
+  .side-nav,.aside .socials{display:none}
+  .aside-cta{margin-top:28px;padding-top:0}
+  .main{padding-top:0}
+  section{padding-bottom:84px;scroll-margin-top:76px}
+  .topbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:50;height:60px;align-items:center;justify-content:space-between;
+    padding:0 14px 0 18px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+  html[dir="rtl"] .topbar{padding:0 18px 0 14px}
+  .topbar.scrolled{border-bottom-color:var(--line)}
+  .brand{font-weight:700;font-size:15px;display:flex;align-items:center;gap:9px}
+  .brand .sq{width:8px;height:8px;background:var(--accent);border-radius:2px}
+  .topbar .tools{display:flex;gap:2px}
+  .drawer{display:block;position:fixed;top:60px;left:0;right:0;z-index:49;background:var(--bg);border-bottom:1px solid var(--line);
+    padding:8px 22px 20px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s var(--ease)}
+  .drawer.open{transform:none;opacity:1;pointer-events:auto}
+  .drawer a{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-weight:500}
+  .drawer a:last-child{border-bottom:0}
+  .drawer .n{font-family:var(--mono);font-size:11.5px;color:var(--accent)}
 }
-@media (max-width:860px){
-  .nav-links{position:absolute;top:calc(100% + 8px);inset-inline:0;flex-direction:column;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:22px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:.3s var(--ease)}
-  .nav-links.open{opacity:1;pointer-events:auto;transform:none}
-  .nav-links a{padding:14px 18px}
-  #menu-btn{display:grid}
-  .tool.cta span{display:none}
-  .tool.cta{padding:0 12px}
-  .work-grid{grid-template-columns:1fr}
-  .svc{grid-template-columns:44px 1fr 48px;gap:6px 14px}
-  .svc h3{grid-column:2}
-  .svc p{grid-column:2;grid-row:2}
-  .svc-ic{grid-row:1/3;grid-column:3;width:44px;height:44px}
-  section{padding:80px 0}
-}
-@media (max-width:620px){
-  .bento{grid-template-columns:1fr}
-  .b-photo{grid-row:auto;min-height:440px}
-  .b-intro{padding:30px 24px}
-  .skills,.tl{grid-template-columns:1fr}
-  .sk.wide{grid-column:auto}
-  .brand-name{display:none}
-  .nav{padding-inline-start:10px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
+@media (max-width:640px){
+  .about{grid-template-columns:1fr;gap:22px}
+  .portrait{width:120px}
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .fact{padding-inline-start:12px}
+  .fact b{font-size:26px}
+  .fact span{font-size:12.5px;display:block;line-height:1.45;margin-top:4px}
+  .case-body{padding:22px 20px 24px}
+  .case h3{font-size:20px}
+  .cs{grid-template-columns:1fr;gap:14px}
+  .mini{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .svc:nth-child(odd),.svc:nth-child(even){padding-inline:0;border-inline-start:0}
+  .tools-grid{grid-template-columns:1fr;gap:6px}
+  .tools-grid dd{margin-bottom:12px}
+  .xp-item{grid-template-columns:1fr;gap:6px}
+  .cert-main{padding:22px 20px}
+  .cert-row{grid-template-columns:1fr}
+  .contact{padding:36px 24px}
+  .btn{flex:1 1 auto}
 }
 </style>
 </head>
-<body>
-<div id="progress"></div>
-<div class="glow g1"></div><div class="glow g2"></div>
+<body id="top">
 
-<div class="lb" id="lb">
-  <button class="lb-btn lb-close" onclick="closeLb()" aria-label="Close"><i class="fas fa-xmark"></i></button>
-  <button class="lb-btn lb-prev" id="lb-prev" onclick="stepLb(-1)" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
-  <img id="lb-img" src="" alt="">
-  <button class="lb-btn lb-next" id="lb-next" onclick="stepLb(1)" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
-</div>
-
-<!-- ================= NAV ================= -->
-<header class="nav" id="nav">
-  <a href="#top" class="brand"><span class="brand-mark">J</span><span class="brand-name">JEDOO</span></a>
-  <nav class="nav-links" id="nav-links">
-    <a href="#work" data-ar="أعمالي">Work</a>
-    <a href="#services" data-ar="خدماتي">Services</a>
-    <a href="#skills" data-ar="مهاراتي">Skills</a>
-    <a href="#journey" data-ar="مسيرتي">Journey</a>
-  </nav>
-  <div class="nav-tools">
-    <button class="tool" id="lang-btn" aria-label="Switch language">AR</button>
-    <button class="tool" id="theme-btn" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
-    <a class="tool cta" href="#contact"><i class="fas fa-paper-plane"></i><span data-ar="تواصل معي">Let's talk</span></a>
-    <button class="tool" id="menu-btn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+<!-- mobile bar -->
+<header class="topbar" id="topbar">
+  <a href="#top" class="brand"><span class="sq"></span><span data-ar="عبداللطيف">Abdullatif</span></a>
+  <div class="tools">
+    <button class="icon-btn txt lang-btn" aria-label="Switch language">AR</button>
+    <button class="icon-btn theme-btn" aria-label="Switch theme"><i class="fas fa-moon"></i></button>
+    <button class="icon-btn" id="menu-btn" aria-label="Menu"><i class="fas fa-bars"></i></button>
   </div>
 </header>
+<nav class="drawer" id="drawer">
+  <a href="#about"><span class="n">01</span><span data-ar="نبذة">About</span></a>
+  <a href="#work"><span class="n">02</span><span data-ar="الأعمال">Work</span></a>
+  <a href="#services"><span class="n">03</span><span data-ar="الخدمات">Services</span></a>
+  <a href="#experience"><span class="n">04</span><span data-ar="الخبرة">Experience</span></a>
+  <a href="#certificates"><span class="n">05</span><span data-ar="الشهادات">Certificates</span></a>
+  <a href="#contact"><span class="n">06</span><span data-ar="تواصل">Contact</span></a>
+</nav>
 
-<main id="top">
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="wrap">
-    <div class="bento">
-      <div class="card spot b-intro reveal">
+<div class="shell">
+
+  <!-- ============ ASIDE ============ -->
+  <aside class="aside">
+    <div class="kicker mono"><span class="sq"></span><span>JEDOO · CAIRO</span></div>
+    <h1 class="name" data-ar="عبداللطيف عبدالهادي">Abdullatif Abdelhady</h1>
+    <p class="role" data-ar="مطور ويب Full-Stack ومتخصص في علوم البيانات">Full-stack web developer &amp; data scientist</p>
+    <p class="tagline" data-ar="أبني مواقع وتطبيقات ويب سريعة وموثوقة للشركات والمتاجر، من صفحات الهبوط إلى الأنظمة الكاملة بلوحات التحكم والذكاء الاصطناعي.">I build fast, reliable websites and web apps for businesses, from landing pages to full systems with dashboards and AI.</p>
+    <div><span class="avail"><span class="dot"></span><span data-ar="متاح لمشاريع جديدة">Available for new projects</span></span></div>
+
+    <nav class="side-nav" id="side-nav">
+      <a href="#about"><span class="n">01</span><span class="ln"></span><span data-ar="نبذة">About</span></a>
+      <a href="#work"><span class="n">02</span><span class="ln"></span><span data-ar="الأعمال">Work</span></a>
+      <a href="#services"><span class="n">03</span><span class="ln"></span><span data-ar="الخدمات">Services</span></a>
+      <a href="#experience"><span class="n">04</span><span class="ln"></span><span data-ar="الخبرة">Experience</span></a>
+      <a href="#certificates"><span class="n">05</span><span class="ln"></span><span data-ar="الشهادات">Certificates</span></a>
+      <a href="#contact"><span class="n">06</span><span class="ln"></span><span data-ar="تواصل">Contact</span></a>
+    </nav>
+
+    <div class="aside-cta">
+      <a class="btn btn-primary" href="https://wa.me/966570283560" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span data-ar="راسلني على واتساب">WhatsApp me</span></a>
+      <a class="btn btn-ghost" href="mailto:jedoo.abdelhady@gmail.com"><i class="far fa-envelope"></i><span data-ar="البريد الإلكتروني">Email</span></a>
+    </div>
+    <div class="socials">
+      <a href="https://github.com/jedooabdelhady" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/abdullatif-osman-4b0932347" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <span class="sep"></span>
+      <button class="icon-btn txt lang-btn" aria-label="Switch language">AR</button>
+      <button class="icon-btn theme-btn" aria-label="Switch theme"><i class="fas fa-moon"></i></button>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="sec-label reveal"><span class="mono n">01</span><span class="t" data-ar="نبذة">About</span><span class="rule"></span></div>
+      <div class="about reveal">
+        <div class="portrait"><img src="images/me.jpeg" alt="Abdullatif Abdelhady"></div>
         <div>
-          <div class="hello"><span class="wave">👋</span><span data-ar="أهلاً، أنا عبداللطيف">Hey, I'm Abdullatif</span></div>
-          <h1 class="h1"><span data-ar="أبني مواقع">I build websites</span><br><span class="thin" data-ar="يستخدمها الناس">people actually</span> <span class="hl" data-ar="فعلاً.">use.</span></h1>
-          <div class="role"><span class="muted" data-ar="أعمل على">Working on</span> <span class="role-word" id="role-word">Full-stack web apps</span></div>
-          <p class="intro-desc" data-ar="من صفحة هبوط لمحل صغير إلى أنظمة كاملة بلوحات تحكم وذكاء اصطناعي، وحتى ألعاب أونلاين جماعية. أصمم وأبرمج وأنشر، بالعربية والإنجليزية.">From a landing page for a local shop to full systems with dashboards and AI, and even online multiplayer games. I design, build and ship, in Arabic and English.</p>
-        </div>
-        <div class="ctas">
-          <a href="#work" class="btn btn-accent"><span data-ar="شاهد أعمالي">See my work</span> <i class="fas fa-arrow-right flip-rtl"></i></a>
-          <a href="https://wa.me/966570283560" target="_blank" rel="noopener" class="btn btn-line"><i class="fab fa-whatsapp"></i> <span data-ar="واتساب">WhatsApp</span></a>
+          <p data-ar="أنا عبداللطيف، مطور ويب أعمل عن بُعد مع الشركات والمتاجر في السعودية والخليج وحول العالم. أتولى المشروع كاملاً: التصميم والبرمجة وقواعد البيانات والنشر، وأسلّم رابطاً يعمل فعلاً.">I'm Abdullatif, a web developer working remotely with businesses and shops in Saudi Arabia, the Gulf and beyond. I handle the whole project, from design and code to databases and deployment, and hand over a link that actually works.</p>
+          <p data-ar="أدرس علوم البيانات في جامعة الإسكندرية، لذلك أضيف إلى المواقع ما يحتاجه العمل اليوم: بحث ذكي، ومساعدات تجيب من ملفاتك، ولوحات أرقام واضحة. وأعمل حالياً على شهادة Google في الأمن السيبراني.">I study Data Science at Alexandria University, so I bring what businesses need today: smart search, assistants that answer from your own files, and clear dashboards. I'm also working through Google's Cybersecurity Certificate.</p>
         </div>
       </div>
-
-      <div class="card b-photo reveal d1">
-        <img src="images/me.jpeg" alt="Abdullatif Abdelhady" width="720" height="1080">
-        <div class="tag">
-          <div><strong data-ar="عبداللطيف عبدالهادي">Abdullatif Abdelhady</strong><span data-ar="مطور ويب Full-Stack">Full-stack web developer</span></div>
-          <i class="fas fa-code"></i>
-        </div>
+      <div class="facts reveal">
+        <div class="fact"><b>15+</b><span data-ar="عميل عملت معهم">clients served</span></div>
+        <div class="fact"><b>3+</b><span data-ar="سنوات في تطوير الويب">years building for the web</span></div>
+        <div class="fact"><b>AR / EN</b><span data-ar="مواقع باللغتين">bilingual sites</span></div>
       </div>
-
-      <div class="card spot b-avail reveal d2">
-        <div class="avail-top"><span class="dot"></span><span data-ar="متاح لمشاريع جديدة">Open for new projects</span></div>
-        <p data-ar="أعمل عن بُعد مع عملاء في السعودية والخليج وحول العالم.">Working remotely with clients in Saudi Arabia, the Gulf and beyond.</p>
-        <div class="clock"><strong id="clock">--:--</strong><span data-ar="توقيتي المحلي (GMT+2)">my local time (GMT+2)</span></div>
+      <div class="where reveal">
+        <span><i class="fas fa-location-dot"></i><span data-ar="القاهرة، أعمل عن بُعد">Cairo, working remotely</span></span>
+        <span><i class="far fa-clock"></i><span data-ar="الوقت عندي الآن">My local time</span> <span class="clock" id="clock">--:--</span></span>
       </div>
+    </section>
 
-      <div class="card spot b-stats reveal d3">
-        <div class="stat-list">
-          <div class="stat-row"><strong>+<span class="count" data-to="15">15</span></strong><span data-ar="عميل عملت معهم">clients served</span></div>
-          <div class="stat-row"><strong>+<span class="count" data-to="3">3</span></strong><span data-ar="سنوات في الويب">years on the web</span></div>
-          <div class="stat-row"><strong><span class="count" data-to="6">6</span></strong><span data-ar="مشاريع في المعرض">projects below</span></div>
-        </div>
-      </div>
-    </div>
+    <!-- WORK -->
+    <section id="work">
+      <div class="sec-label reveal"><span class="mono n">02</span><span class="t" data-ar="أعمال مختارة">Selected work</span><span class="rule"></span></div>
+      <h2 class="sec-title reveal" data-ar="مشاريع حقيقية تعمل الآن.">Real projects, live and working.</h2>
+      <p class="sec-intro reveal" data-ar="كل مشروع هنا: ما المطلوب، وما الذي بنيته، والتقنيات، ورابط لتجربته بنفسك.">For each one: what was needed, what I built, the stack, and a link to try it yourself.</p>
 
-    <div class="band" aria-hidden="true">
-      <div class="band-track">
-        <span>React</span><span>Next.js</span><span>Node.js</span><span>TypeScript</span><span>Three.js</span><span>LangChain</span><span>PHP</span><span>MySQL</span><span>Tailwind</span><span>Python</span><span>Power BI</span><span>Flutter</span>
-        <span>React</span><span>Next.js</span><span>Node.js</span><span>TypeScript</span><span>Three.js</span><span>LangChain</span><span>PHP</span><span>MySQL</span><span>Tailwind</span><span>Python</span><span>Power BI</span><span>Flutter</span>
-      </div>
-    </div>
-  </div>
-</section>
+      <div class="cases">
 
-<!-- ================= WORK ================= -->
-<section id="work">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="label" data-ar="أعمال مختارة">Selected work</span>
-        <h2 class="sec-title"><span data-ar="مشاريع يمكنك">Projects you can</span> <em data-ar="فتحها وتجربتها.">open and try.</em></h2>
-      </div>
-      <div class="filters">
-        <button class="chip-btn active" data-filter="all"><span data-ar="الكل">All</span><sup>06</sup></button>
-        <button class="chip-btn" data-filter="web" data-ar="تطبيقات ويب">Web apps</button>
-        <button class="chip-btn" data-filter="ai" data-ar="ذكاء اصطناعي">AI</button>
-        <button class="chip-btn" data-filter="game" data-ar="ألعاب">Games</button>
-        <button class="chip-btn" data-filter="site" data-ar="مواقع">Websites</button>
-        <button class="chip-btn" data-filter="desktop" data-ar="سطح المكتب">Desktop</button>
-      </div>
-    </div>
-
-    <div class="work-grid">
-      <!-- 01 Game (featured) -->
-      <article class="card proj feature reveal" data-cat="game web">
-        <div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span class="url">fassat.onrender.com</span></div>
-          <div class="screen slider">
-            <img class="slide on" src="images/game_meroe.jpg" alt="Jatat game, Meroë world" onclick="openLb(this)">
-            <img class="slide" src="images/game_wedding.jpg" alt="Jatat game, Wedding world" loading="lazy" onclick="openLb(this)">
-            <img class="slide" src="images/game_nile.jpg" alt="Jatat game, Nile world" loading="lazy" onclick="openLb(this)">
-            <img class="slide" src="images/game_street.jpg" alt="Jatat game, Street world" loading="lazy" onclick="openLb(this)">
+        <!-- 1 Ilm Ta'wil -->
+        <article class="case reveal">
+          <div class="media slider">
+            <img class="slide on" src="images/blog1.jpg" alt="Ilm Ta'wil Al-Ru'a, home page">
+            <img class="slide" src="images/blog2.jpg" alt="Ilm Ta'wil Al-Ru'a, library page" loading="lazy">
           </div>
+          <div class="case-body">
+            <div class="meta"><span class="tag" data-ar="مشروع لعميل">Client project</span><span class="mono">2026 · WEB</span></div>
+            <h3 data-ar="علم تأويل الرؤى">Ilm Ta'wil Al-Ru'a</h3>
+            <p class="sum" data-ar="منصة عربية لتأويل الرؤى ومدونة معرفية بهوية بصرية خاصة.">An Arabic platform for dream interpretation and a knowledge blog, with its own visual identity.</p>
+            <div class="cs">
+              <div><h4 data-ar="المطلوب">The brief</h4><p data-ar="موقع عربي موثوق يقرأ فيه الزوار المقالات ويرسلون رؤاهم، ويديره صاحبه بنفسه دون مبرمج.">A trusted Arabic site where visitors read articles and send in their dreams, run by the owner without a developer.</p></div>
+              <div><h4 data-ar="ما بنيته">What I built</h4><p data-ar="موقع سريع بـ Next.js مع لوحة تحكم Sanity لإدارة المقالات، ونماذج إرسال مع تنبيه بالبريد لكل رسالة.">A fast Next.js site with a Sanity dashboard for articles, plus submission forms that email the owner on every message.</p></div>
+            </div>
+            <div class="stack"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Sanity</span><span>Resend</span></div>
+            <div class="links"><a class="lnk btnish" href="https://sahaarr299.com" target="_blank" rel="noopener"><span data-ar="زيارة الموقع">Visit the site</span><i class="fas fa-arrow-up-right-from-square"></i></a></div>
+          </div>
+        </article>
+
+        <!-- 2 Smart Library -->
+        <article class="case reveal">
+          <div class="media slider">
+            <img class="slide on" src="images/lib1.jpg" alt="Smart Islamic Library" loading="lazy">
+          </div>
+          <div class="case-body">
+            <div class="meta"><span class="tag" data-ar="منتج بالذكاء الاصطناعي">AI product</span><span class="mono">2026 · WEB · AI</span></div>
+            <h3 data-ar="المكتبة الإسلامية الذكية">Smart Islamic Library</h3>
+            <p class="sum" data-ar="مكتبة رقمية للكتب الشرعية فيها مساعد ذكي يجيب من داخل الكتب نفسها.">A digital library of Islamic books with an assistant that answers from inside the books themselves.</p>
+            <div class="cs">
+              <div><h4 data-ar="المطلوب">The brief</h4><p data-ar="البحث في مئات الكتب يدوياً بطيء، وكثير منها صور ممسوحة لا نص فيها.">Searching hundreds of books by hand is slow, and many of them are scanned images with no text.</p></div>
+              <div><h4 data-ar="ما بنيته">What I built</h4><p data-ar="رفع PDF و EPUB و Word مع OCR للكتب المصوّرة، ثم محادثة ذكية (RAG) وبحث متقدم داخل الكتب.">PDF, EPUB and Word uploads with OCR for scans, then AI chat (RAG) and deep search across every book.</p></div>
+            </div>
+            <div class="stack"><span>React</span><span>Node.js</span><span>Express</span><span>LangChain</span><span>MySQL</span><span>Tesseract</span></div>
+            <div class="links"><a class="lnk btnish" href="https://smart-library-xi.vercel.app/" target="_blank" rel="noopener"><span data-ar="افتح المنصة">Open the app</span><i class="fas fa-arrow-up-right-from-square"></i></a></div>
+            <div class="note"><i class="fas fa-lock"></i><span data-ar="النسخة المباشرة محمية برمز دخول.">The live version is behind an access code.</span></div>
+          </div>
+        </article>
+
+        <!-- 3 Mouna -->
+        <article class="case reveal">
+          <div class="media slider">
+            <img class="slide on" src="images/mouna1.jpg" alt="Mouna AI screens" loading="lazy">
+          </div>
+          <div class="case-body">
+            <div class="meta"><span class="tag" data-ar="مشروع التخرج، عمل جماعي">Graduation project, team</span><span class="mono">2026 · WEB · AI</span></div>
+            <h3 data-ar="مونة AI">Mouna AI</h3>
+            <p class="sum" data-ar="مخزن منزلي ذكي ومشترك يربط الأسرة بالمتاجر القريبة.">A shared smart pantry that connects households with nearby stores.</p>
+            <div class="cs">
+              <div><h4 data-ar="المطلوب">The brief</h4><p data-ar="الأسر تنسى ما لديها في البيت، وتنفد منها الأساسيات في أسوأ وقت.">Families lose track of what's at home and run out of basics at the worst moment.</p></div>
+              <div><h4 data-ar="ما بنيناه">What we built</h4><p data-ar="تطبيق للأسرة ومساحة للمتجر ولوحة إدارة، والذكاء الاصطناعي ينبّه بما قارب على النفاد ومن أين تشتريه.">A household app, a store workspace and an admin panel, with AI that flags what's running low and where to buy it.</p></div>
+            </div>
+            <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Design system</span><span>AR / EN</span></div>
+            <div class="links"><a class="lnk" href="https://github.com/jedooabdelhady/Mouna-AI" target="_blank" rel="noopener"><i class="fab fa-github"></i><span data-ar="الكود على GitHub">Code on GitHub</span></a></div>
+          </div>
+        </article>
+
+        <!-- 4 Aljouri -->
+        <article class="case reveal">
+          <div class="media slider">
+            <img class="slide on" src="images/sm1.png" alt="Aljouri Store Manager, main screen" loading="lazy">
+            <img class="slide" src="images/sm2.png" alt="Aljouri Store Manager, inventory" loading="lazy">
+            <img class="slide" src="images/sm3.png" alt="Aljouri Store Manager, sales report" loading="lazy">
+            <img class="slide" src="images/sm4.png" alt="Aljouri Store Manager screen" loading="lazy">
+            <img class="slide" src="images/sm5.png" alt="Aljouri Store Manager screen" loading="lazy">
+            <img class="slide" src="images/sm6.png" alt="Aljouri Store Manager screen" loading="lazy">
+            <img class="slide" src="images/sm7.png" alt="Aljouri Store Manager screen" loading="lazy">
+          </div>
+          <div class="case-body">
+            <div class="meta"><span class="tag" data-ar="نظام سطح مكتب">Desktop system</span><span class="mono">DESKTOP · OFFLINE</span></div>
+            <h3 data-ar="نظام إدارة متجر الجوري">Aljouri Store Manager</h3>
+            <p class="sum" data-ar="برنامج لمتجر إلكترونيات يدير المخزون والمبيعات والفواتير.">A program for an electronics store that runs inventory, sales and invoices.</p>
+            <div class="cs">
+              <div><h4 data-ar="المطلوب">The brief</h4><p data-ar="مكان واحد للمخزون والمبيعات والفواتير، يعمل على جهاز المتجر حتى بدون إنترنت.">One place for stock, sales and invoices that runs on the shop's computer, even without internet.</p></div>
+              <div><h4 data-ar="ما بنيته">What I built</h4><p data-ar="برنامج سطح مكتب بـ Python فيه المخزون والمبيعات والفواتير والتقارير، وبياناته محفوظة محلياً.">A Python desktop app with inventory, sales, invoices and reports, with all data stored locally.</p></div>
+            </div>
+            <div class="stack"><span>Python</span><span>Tkinter</span><span>SQLite</span></div>
+            <div class="note"><i class="fas fa-images"></i><span data-ar="برنامج سطح مكتب، تصفّح الصور بالأسهم.">Desktop software, browse the screens with the arrows.</span></div>
+          </div>
+        </article>
+
+        <!-- 5 Shops -->
+        <article class="case reveal">
+          <div class="media slider">
+            <img class="slide on" src="images/shop1.jpg" alt="Korean cakery landing page" loading="lazy">
+            <img class="slide" src="images/shop2.jpg" alt="Jeddah dessert shop landing page" loading="lazy">
+            <img class="slide" src="images/shop3.jpg" alt="Lash and brow studio landing page" loading="lazy">
+          </div>
+          <div class="case-body">
+            <div class="meta"><span class="tag neutral" data-ar="تصاميم مقترحة">Concept designs</span><span class="mono">2026 · LANDING PAGES</span></div>
+            <h3 data-ar="صفحات هبوط للمتاجر">Landing pages for shops</h3>
+            <p class="sum" data-ar="ثلاث هويات مختلفة: محل كيك كوري في الإمارات، وحلويات في جدة بالعربية، واستوديو رموش في برمنغهام. الطلب يذهب مباشرة إلى واتساب.">Three different identities: a Korean cakery in the UAE, a Jeddah dessert shop in Arabic and a lash studio in Birmingham. Orders go straight to WhatsApp.</p>
+            <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span></div>
+            <div class="links">
+              <a class="lnk" href="https://shop-samples.vercel.app/cake-bloom-uae" target="_blank" rel="noopener"><span data-ar="الكيك الكوري">Korean cakery</span><i class="fas fa-arrow-up-right-from-square"></i></a>
+              <a class="lnk" href="https://shop-samples.vercel.app/cakealicious-jeddah" target="_blank" rel="noopener"><span data-ar="حلويات جدة">Jeddah desserts</span><i class="fas fa-arrow-up-right-from-square"></i></a>
+              <a class="lnk" href="https://shop-samples.vercel.app/tabeaute-birmingham" target="_blank" rel="noopener"><span data-ar="استوديو الرموش">Lash studio</span><i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- side project -->
+      <div class="side-h reveal"><span class="t" data-ar="مشاريع جانبية">Side projects</span><span class="rule"></span></div>
+      <article class="mini reveal">
+        <div class="media slider">
+          <img class="slide on" src="images/game_meroe.jpg" alt="Jatat game, Meroë world" loading="lazy">
+          <img class="slide" src="images/game_wedding.jpg" alt="Jatat game, Wedding world" loading="lazy">
+          <img class="slide" src="images/game_nile.jpg" alt="Jatat game, Nile world" loading="lazy">
+          <img class="slide" src="images/game_street.jpg" alt="Jatat game, Street world" loading="lazy">
         </div>
-        <div class="proj-body">
-          <div class="proj-meta"><span class="proj-idx">01 / 06</span><span class="pill hot" data-ar="لعبة أونلاين جماعية">Online multiplayer</span></div>
-          <h3 data-ar="الشغلة جاطت">Jatat · الشغلة جاطت</h3>
-          <p data-ar="لعبة حفلات أونلاين قائمة على الفيزياء: جِمال حول ركشة دائرية تدفعها بالركض. حتى 4 لاعبين في الركشة، تعاوناً ضد الوقت أو سباقاً بين فريقين.">An online physics party game: camels around a round rickshaw push it forward by galloping. Up to 4 players per rickshaw, racing the clock together or team against team.</p>
-          <ul class="feats">
-            <li data-ar="غرف أونلاين ورابط دعوة للأصدقاء">Online rooms with an invite link</li>
-            <li data-ar="4 عوالم: مروي، الشارع، النيل، والعرس">4 worlds: Meroë, Street, Nile and Wedding</li>
-            <li data-ar="عربي وإنجليزي، على اللابتوب والجوال">Arabic and English, on laptops and phones</li>
-          </ul>
-          <div class="stack"><span>TypeScript</span><span>Three.js</span><span>Colyseus</span><span>Node.js</span><span>Vite</span><span>Playwright</span></div>
-          <div class="links"><a class="lnk" href="https://fassat.onrender.com" target="_blank" rel="noopener"><i class="fas fa-play"></i> <span data-ar="جرّب اللعبة">Play it</span></a></div>
-          <div class="note"><i class="fas fa-circle-info"></i><span data-ar="استضافة مجانية، لذلك قد يستغرق أول تحميل دقيقة.">Free hosting, so the first load can take a minute.</span></div>
+        <div>
+          <h3 data-ar="لعبة الشغلة جاطت">Jatat, an online party game</h3>
+          <p data-ar="لعبة أونلاين جماعية بالفيزياء، حتى 4 لاعبين في غرفة برابط دعوة، بأربعة عوالم وباللغتين.">A multiplayer physics game for up to 4 players per room with an invite link, four worlds and two languages.</p>
+          <div class="stack"><span>TypeScript</span><span>Three.js</span><span>Colyseus</span><span>Node.js</span></div>
+          <div class="links"><a class="lnk" href="https://fassat.onrender.com" target="_blank" rel="noopener"><i class="fas fa-play"></i><span data-ar="جرّب اللعبة">Play it</span></a></div>
         </div>
       </article>
+    </section>
 
-      <!-- 02 Library -->
-      <article class="card proj reveal" data-cat="ai web">
-        <div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span class="url">smart-library-xi.vercel.app</span></div>
-          <div class="screen slider">
-            <img class="slide on" src="images/lib1.jpg" alt="Smart Islamic Library sign-in screen" loading="lazy" onclick="openLb(this)">
-          </div>
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta"><span class="proj-idx">02 / 06</span><span class="pill" data-ar="ذكاء اصطناعي">AI-powered</span></div>
-          <h3 data-ar="المكتبة الدينية الذكية">Smart Islamic Library</h3>
-          <p data-ar="مكتبة رقمية للكتب الشرعية فيها مساعد ذكي يجيب من داخل الكتب نفسها، مع استخراج النصوص وفهرستها تلقائياً.">A digital library of Islamic books with an AI assistant that answers from inside the books, with automatic text extraction and indexing.</p>
-          <ul class="feats">
-            <li data-ar="رفع PDF و EPUB و Word، مع OCR للكتب المصوّرة">PDF, EPUB and Word uploads, with OCR for scans</li>
-            <li data-ar="محادثة ذكية (RAG) وبحث متقدم داخل الكتب">AI chat (RAG) and deep search across books</li>
-          </ul>
-          <div class="stack"><span>React</span><span>Node.js</span><span>Express</span><span>LangChain</span><span>MySQL</span><span>Tesseract</span></div>
-          <div class="links"><a class="lnk" href="https://smart-library-xi.vercel.app/" target="_blank" rel="noopener"><span data-ar="افتح الموقع">Open site</span> <i class="fas fa-arrow-up-right-from-square"></i></a></div>
-          <div class="note"><i class="fas fa-lock"></i><span data-ar="النسخة المباشرة محمية برمز دخول.">The live version is behind an access code.</span></div>
-        </div>
-      </article>
-
-      <!-- 03 Mouna -->
-      <article class="card proj reveal d1" data-cat="ai web">
-        <div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span class="url">github.com/jedooabdelhady/Mouna-AI</span></div>
-          <div class="screen slider">
-            <img class="slide on" src="images/mouna1.jpg" alt="Mouna AI screens" loading="lazy" onclick="openLb(this)">
-          </div>
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta"><span class="proj-idx">03 / 06</span><span class="pill" data-ar="مشروع التخرج (فريق)">Graduation project · team</span></div>
-          <h3 data-ar="مونة AI">Mouna AI</h3>
-          <p data-ar="مخزن منزلي ذكي ومشترك: الأسرة تتابع مقاضيها في مكان واحد وتطلب من المتاجر الشريكة، والذكاء الاصطناعي يخبرها بما قارب على النفاد ومن أين تشتريه.">A shared smart pantry: the household tracks groceries in one place, orders from partner stores, and AI says what is running out and where to buy it.</p>
-          <ul class="feats">
-            <li data-ar="تطبيق للأسرة، ومساحة للمتجر، ولوحة إدارة">Household app, store workspace and admin panel</li>
-            <li data-ar="نظام تصميم كامل بالعربية والإنجليزية">A full bilingual design system</li>
-          </ul>
-          <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Design system</span></div>
-          <div class="links"><a class="lnk" href="https://github.com/jedooabdelhady/Mouna-AI" target="_blank" rel="noopener"><i class="fab fa-github"></i> <span data-ar="الكود على GitHub">Code on GitHub</span></a></div>
-        </div>
-      </article>
-
-      <!-- 04 Blog -->
-      <article class="card proj reveal" data-cat="site web">
-        <div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span class="url">sahaarr299.com</span></div>
-          <div class="screen slider">
-            <img class="slide on" src="images/blog1.jpg" alt="Dream interpretation site, home" loading="lazy" onclick="openLb(this)">
-            <img class="slide" src="images/blog2.jpg" alt="Dream interpretation site, library" loading="lazy" onclick="openLb(this)">
-          </div>
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta"><span class="proj-idx">04 / 06</span><span class="pill" data-ar="منصة محتوى عربية">Arabic content platform</span></div>
-          <h3 data-ar="علم تأويل الرؤى">Ilm Ta'wil Al-Ru'a</h3>
-          <p data-ar="منصة عربية لتأويل الرؤى ومدونة معرفية، بهوية بصرية مميزة ولوحة تحكم لإدارة المقالات والرسائل.">An Arabic platform for dream interpretation with a knowledge blog, a distinctive identity and a CMS for articles and messages.</p>
-          <ul class="feats">
-            <li data-ar="نماذج لإرسال الرؤى، وتنبيه بالبريد لكل رسالة">Submission forms, with an email alert for each message</li>
-            <li data-ar="عربية بالكامل من اليمين إلى اليسار">Fully Arabic, right-to-left</li>
-          </ul>
-          <div class="stack"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Sanity</span><span>Resend</span></div>
-          <div class="links"><a class="lnk" href="https://sahaarr299.com" target="_blank" rel="noopener"><span data-ar="افتح الموقع">Open site</span> <i class="fas fa-arrow-up-right-from-square"></i></a></div>
-        </div>
-      </article>
-
-      <!-- 05 Shops -->
-      <article class="card proj reveal d1" data-cat="site">
-        <div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span class="url">shop-samples.vercel.app</span></div>
-          <div class="screen slider">
-            <img class="slide on" src="images/shop1.jpg" alt="Korean cakery landing page" loading="lazy" onclick="openLb(this)">
-            <img class="slide" src="images/shop2.jpg" alt="Jeddah dessert shop landing page" loading="lazy" onclick="openLb(this)">
-            <img class="slide" src="images/shop3.jpg" alt="Lash and brow studio landing page" loading="lazy" onclick="openLb(this)">
-          </div>
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta"><span class="proj-idx">05 / 06</span><span class="pill" data-ar="تصاميم مقترحة">Concept designs</span></div>
-          <h3 data-ar="صفحات هبوط للمحلات">Landing pages for local shops</h3>
-          <p data-ar="ثلاث هويات مختلفة: محل كيك كوري في الإمارات، وحلويات في جدة بالعربية، واستوديو رموش في برمنغهام. الطلب يذهب مباشرة إلى واتساب.">Three different looks: a Korean cakery in the UAE, a Jeddah dessert shop in Arabic and a lash studio in Birmingham. Orders go straight to WhatsApp.</p>
-          <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span></div>
-          <div class="links">
-            <a class="lnk" href="https://shop-samples.vercel.app/cake-bloom-uae" target="_blank" rel="noopener"><span data-ar="الكيك الكوري">Cakery</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
-            <a class="lnk ghost" href="https://shop-samples.vercel.app/cakealicious-jeddah" target="_blank" rel="noopener" data-ar="حلويات جدة">Jeddah desserts</a>
-            <a class="lnk ghost" href="https://shop-samples.vercel.app/tabeaute-birmingham" target="_blank" rel="noopener" data-ar="استوديو الرموش">Lash studio</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 06 Store manager -->
-      <article class="card proj reveal" data-cat="desktop">
-        <div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span class="url">Aljouri Store Manager</span></div>
-          <div class="screen slider">
-            <img class="slide on" src="images/sm1.png" alt="Store Manager main screen" loading="lazy" onclick="openLb(this)">
-            <img class="slide" src="images/sm2.png" alt="Inventory" loading="lazy" onclick="openLb(this)">
-            <img class="slide" src="images/sm3.png" alt="Sales report" loading="lazy" onclick="openLb(this)">
-            <img class="slide" src="images/sm4.png" alt="Store Manager screen" loading="lazy" onclick="openLb(this)">
-            <img class="slide" src="images/sm5.png" alt="Store Manager screen" loading="lazy" onclick="openLb(this)">
-            <img class="slide" src="images/sm6.png" alt="Store Manager screen" loading="lazy" onclick="openLb(this)">
-            <img class="slide" src="images/sm7.png" alt="Store Manager screen" loading="lazy" onclick="openLb(this)">
-          </div>
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta"><span class="proj-idx">06 / 06</span><span class="pill" data-ar="برنامج سطح مكتب">Desktop app</span></div>
-          <h3 data-ar="نظام إدارة متجر الجوري">Aljouri Store Manager</h3>
-          <p data-ar="برنامج سطح مكتب لمتجر إلكترونيات يدير المخزون والمبيعات والفواتير، ويعمل بدون إنترنت.">A desktop app for an electronics store: inventory, sales and invoices, and it works offline.</p>
-          <div class="stack"><span>Python</span><span>Tkinter</span><span>SQLite</span></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SERVICES ================= -->
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="label" data-ar="خدماتي">Services</span>
-        <h2 class="sec-title"><span data-ar="من الفكرة إلى">From idea to a</span> <em data-ar="رابط يعمل.">live link.</em></h2>
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="sec-label reveal"><span class="mono n">03</span><span class="t" data-ar="الخدمات">Services</span><span class="rule"></span></div>
+      <h2 class="sec-title reveal" data-ar="من الفكرة إلى رابط يعمل.">From idea to a live link.</h2>
+      <p class="sec-intro reveal" data-ar="أتولى المشروع كاملاً، وأسلّمه منشوراً وجاهزاً للاستخدام.">I take care of the whole project and hand it over online and ready to use.</p>
+      <div class="svc-grid reveal">
+        <div class="svc"><i class="fas fa-store"></i><h3 data-ar="مواقع وصفحات هبوط">Websites &amp; landing pages</h3><p data-ar="للمتاجر والشركات، مع طلب أو حجز مباشر عبر واتساب، ومصممة للجوال أولاً.">For shops and businesses, with ordering or booking straight to WhatsApp, built for phones first.</p></div>
+        <div class="svc"><i class="fas fa-layer-group"></i><h3 data-ar="تطبيقات ويب متكاملة">Full-stack web apps</h3><p data-ar="تسجيل دخول وقواعد بيانات ولوحات تحكم وتقارير، من الواجهة حتى السيرفر.">Sign-in, databases, admin dashboards and reports, front end to back end.</p></div>
+        <div class="svc"><i class="fas fa-wand-magic-sparkles"></i><h3 data-ar="ميزات ذكاء اصطناعي">AI features</h3><p data-ar="محادثة ذكية تجيب من ملفاتك، وبحث ذكي، واستخراج النصوص من PDF والصور.">Chat over your own documents, smart search, and text extraction from PDFs and scans.</p></div>
+        <div class="svc"><i class="fas fa-chart-column"></i><h3 data-ar="تحليل بيانات ولوحات">Data &amp; dashboards</h3><p data-ar="تنظيف البيانات وتحليلها بـ Python و SQL، ولوحات Power BI توضح الأرقام المهمة.">Cleaning and analysing data with Python and SQL, plus Power BI dashboards that show what matters.</p></div>
       </div>
-      <p class="sec-sub" data-ar="أتولى المشروع كاملاً: التصميم والبرمجة والربط والنشر.">I take care of the whole thing: design, code, integrations and getting it online.</p>
-    </div>
-    <div class="svc-list">
-      <div class="svc reveal"><span class="svc-n">01</span><h3 data-ar="مواقع وصفحات هبوط">Websites & landing pages</h3><p data-ar="للمحلات والشركات، مع طلب أو حجز مباشر عبر واتساب، ومصممة للجوال أولاً.">For shops and businesses, with ordering or booking straight to WhatsApp, built for phones first.</p><span class="svc-ic"><i class="fas fa-arrow-right"></i></span></div>
-      <div class="svc reveal"><span class="svc-n">02</span><h3 data-ar="تطبيقات ويب متكاملة">Full-stack web apps</h3><p data-ar="تسجيل دخول وقواعد بيانات ولوحات تحكم وتقارير، من الواجهة حتى السيرفر.">Sign-in, databases, admin dashboards and reports, front end to back end.</p><span class="svc-ic"><i class="fas fa-arrow-right"></i></span></div>
-      <div class="svc reveal"><span class="svc-n">03</span><h3 data-ar="ميزات ذكاء اصطناعي">AI features</h3><p data-ar="محادثة ذكية تجيب من ملفاتك، وبحث ذكي، واستخراج النصوص من PDF والصور.">Chat over your own documents, smart search, and text extraction from PDFs and scans.</p><span class="svc-ic"><i class="fas fa-arrow-right"></i></span></div>
-      <div class="svc reveal"><span class="svc-n">04</span><h3 data-ar="ألعاب ومواقع تفاعلية">Games & interactive</h3><p data-ar="ألعاب متصفح جماعية بغرف وروابط دعوة، ومشاهد ثلاثية الأبعاد على الجوال واللابتوب.">Multiplayer browser games with rooms and invite links, and 3D scenes on phones and laptops.</p><span class="svc-ic"><i class="fas fa-arrow-right"></i></span></div>
-      <div class="svc reveal"><span class="svc-n">05</span><h3 data-ar="تحليل بيانات ولوحات">Data & dashboards</h3><p data-ar="تنظيف البيانات وتحليلها بـ Python و R و SQL، ولوحات Power BI توضح الأرقام المهمة.">Cleaning and analysing data with Python, R and SQL, plus Power BI dashboards.</p><span class="svc-ic"><i class="fas fa-arrow-right"></i></span></div>
-      <div class="svc reveal"><span class="svc-n">06</span><h3 data-ar="عروض وتقارير">Decks & reports</h3><p data-ar="عروض باوربوينت، ومستندات وورد، وتقارير إكسل، وتنسيق مشاريع التخرج.">PowerPoint decks, Word documents, Excel reports and graduation project write-ups.</p><span class="svc-ic"><i class="fas fa-arrow-right"></i></span></div>
-    </div>
-  </div>
-</section>
+      <dl class="tools-grid reveal">
+        <dt data-ar="الواجهات">Front end</dt><dd><span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Tailwind</span><span>Three.js</span></dd>
+        <dt data-ar="السيرفر">Back end</dt><dd><span>Node.js</span><span>Express</span><span>PHP</span><span>REST APIs</span><span>MySQL</span><span>SQLite</span><span>Colyseus</span></dd>
+        <dt data-ar="البيانات والذكاء">Data &amp; AI</dt><dd><span>Python</span><span>R</span><span>SQL</span><span>Power BI</span><span>LangChain</span><span>RAG</span><span>OCR</span></dd>
+        <dt data-ar="النشر">Shipping</dt><dd><span>Git</span><span>GitHub</span><span>Vercel</span><span>Render</span><span>Sanity</span></dd>
+      </dl>
+    </section>
 
-<!-- ================= SKILLS ================= -->
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="label" data-ar="مهاراتي">Toolbox</span>
-        <h2 class="sec-title"><span data-ar="الأدوات التي">What I</span> <em data-ar="أعمل بها.">build with.</em></h2>
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="sec-label reveal"><span class="mono n">04</span><span class="t" data-ar="الخبرة والتعليم">Experience &amp; education</span><span class="rule"></span></div>
+      <div class="xp">
+        <div class="xp-item reveal">
+          <div class="xp-when">2025 — NOW</div>
+          <div><h3 data-ar="مطور ويب Full-Stack مستقل">Freelance full-stack developer</h3><div class="org" data-ar="عن بُعد">Remote</div>
+            <p data-ar="مواقع وتطبيقات ويب وميزات ذكاء اصطناعي لأكثر من 15 عميلاً في السعودية والخليج وحول العالم.">Websites, web apps and AI features for 15+ clients in Saudi Arabia, the Gulf and beyond.</p></div>
+        </div>
+        <div class="xp-item reveal">
+          <div class="xp-when">→ 2027</div>
+          <div><h3 data-ar="بكالوريوس علوم البيانات">BSc in Data Science</h3><div class="org" data-ar="جامعة الإسكندرية">Alexandria University</div>
+            <p data-ar="السنة الأخيرة، والتخرج المتوقع 2027. مشروع التخرج هو مونة AI.">Final year, graduating in 2027. Graduation project: Mouna AI.</p></div>
+        </div>
+        <div class="xp-item reveal">
+          <div class="xp-when">2023 — 2025</div>
+          <div><h3 data-ar="بداية تطوير الويب">Learning web development</h3><div class="org" data-ar="تعلّم ذاتي وتدريب">Self-taught and training</div>
+            <p data-ar="أول المشاريع، ثم الواجهات والسيرفر خطوة بخطوة، وانتهت بشهادة مطور ويب معتمد.">First projects, then front end and back end step by step, ending with a Certified Web Developer certificate.</p></div>
+        </div>
       </div>
-    </div>
-    <div class="skills">
-      <div class="card spot sk reveal"><div class="sk-ic"><i class="fas fa-palette"></i></div><h3 data-ar="الواجهات">Front end</h3><div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Tailwind</span><span>Three.js</span></div></div>
-      <div class="card spot sk reveal d1"><div class="sk-ic"><i class="fas fa-server"></i></div><h3 data-ar="السيرفر">Back end</h3><div class="tags"><span>Node.js</span><span>Express</span><span>PHP</span><span>REST APIs</span><span>JWT</span><span>Colyseus</span><span>MySQL</span><span>SQLite</span></div></div>
-      <div class="card spot sk reveal d2"><div class="sk-ic"><i class="fas fa-brain"></i></div><h3 data-ar="البيانات والذكاء الاصطناعي">Data & AI</h3><div class="tags"><span>Python</span><span>R</span><span>SQL</span><span>Power BI</span><span>Excel</span><span>LangChain</span><span>RAG</span><span>OCR</span></div></div>
-      <div class="card spot sk reveal d3"><div class="sk-ic"><i class="fas fa-rocket"></i></div><h3 data-ar="النشر والأدوات">Ship & tools</h3><div class="tags"><span>Git</span><span>GitHub</span><span>Vercel</span><span>Render</span><span>Sanity</span><span>Flutter</span><span>Office</span></div></div>
-      <div class="card spot sk wide reveal">
-        <div class="sk-ic"><i class="fas fa-language"></i></div>
-        <div class="big-ar"><span class="a">عربي</span><span>EN</span><small data-ar="مواقع باللغتين، من اليمين ومن اليسار">bilingual sites, RTL and LTR</small></div>
-      </div>
-      <div class="card spot sk wide reveal d1">
-        <div class="sk-ic"><i class="fas fa-mobile-screen"></i></div>
-        <h3 data-ar="الجوال أولاً">Mobile first</h3>
-        <p data-ar="أغلب الزوار يفتحون من الجوال، لذلك أصمم له أولاً ثم أوسّع للشاشات الكبيرة.">Most visitors come from a phone, so I design for it first and then scale up.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ================= JOURNEY ================= -->
-<section id="journey">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="label" data-ar="مسيرتي">Journey</span>
-        <h2 class="sec-title"><span data-ar="كيف وصلت">How I got</span> <em data-ar="إلى هنا.">here.</em></h2>
+    <!-- CERTIFICATES -->
+    <section id="certificates">
+      <div class="sec-label reveal"><span class="mono n">05</span><span class="t" data-ar="الشهادات">Certificates</span><span class="rule"></span></div>
+      <div class="cert-main reveal">
+        <div class="cert-top">
+          <div class="cert-ic"><i class="fas fa-shield-halved"></i></div>
+          <div><h3 data-ar="شهادة Google الاحترافية في الأمن السيبراني">Google Cybersecurity Professional Certificate</h3><div class="by" data-ar="Google عبر Coursera · قيد الدراسة">Google on Coursera · in progress</div></div>
+        </div>
+        <div class="prog">
+          <div class="prog-row"><b data-ar="الكورسات المكتملة">Courses completed</b><span class="mono">3 / 9</span></div>
+          <div class="bar"><i style="--w:33.3%"></i></div>
+        </div>
+        <ul class="courses">
+          <li><span class="ci"><i class="fas fa-check"></i></span><span class="cn">Foundations of Cybersecurity</span><span class="st" data-ar="مكتمل">Completed</span></li>
+          <li><span class="ci"><i class="fas fa-check"></i></span><span class="cn">Play It Safe: Manage Security Risks</span><span class="st" data-ar="مكتمل">Completed</span></li>
+          <li><span class="ci"><i class="fas fa-check"></i></span><span class="cn">Connect and Protect: Networks and Network Security</span><span class="st" data-ar="مكتمل">Completed</span></li>
+          <li class="now"><span class="ci"><i class="fas fa-circle"></i></span><span class="cn">Tools of the Trade: Linux and SQL</span><span class="st" data-ar="أدرسه الآن">Studying now</span></li>
+        </ul>
       </div>
-    </div>
-    <div class="tl">
-      <div class="card tl-item reveal"><div class="tl-year">2023</div><h3 data-ar="بداية بناء المواقع">Started building websites</h3><p data-ar="أول مشاريع الويب، وتعلّم الواجهات والسيرفر خطوة بخطوة.">First web projects, learning front end and back end step by step.</p></div>
-      <div class="card tl-item reveal d1"><div class="tl-year">2025</div><h3 data-ar="العمل الحر وشهادة الويب">Freelancing and certification</h3><p data-ar="بدأت العمل مع العملاء بشكل مستقل، وحصلت على شهادة مطور ويب معتمد.">Started working with clients independently and became a Certified Web Developer.</p></div>
-      <div class="card tl-item now reveal d2"><div class="tl-year">2026</div><h3 data-ar="ذكاء اصطناعي، ألعاب، وأمن سيبراني">AI, games and cybersecurity</h3><p data-ar="مكتبة بمساعد ذكي، ولعبة أونلاين جماعية، وشهادة Google في أساسيات الأمن السيبراني.">An AI-assisted library, an online multiplayer game, and Google's Foundations of Cybersecurity.</p></div>
-      <div class="card tl-item reveal d3"><div class="tl-year">2027</div><h3 data-ar="التخرج في علوم البيانات">Graduating in Data Science</h3><p data-ar="السنة الأخيرة في جامعة الإسكندرية، ومشروع التخرج هو مونة AI.">Final year at Alexandria University, with Mouna AI as the graduation project.</p></div>
-    </div>
-    <div class="certs">
-      <div class="card cert click reveal" onclick="openLb('images/certificate.jpeg')"><div class="cert-ic"><i class="fas fa-award"></i></div><div><h4 data-ar="مطور ويب معتمد">Certified Web Developer</h4><span data-ar="MAIM Digital Solutions · 2025 · اضغط للعرض">MAIM Digital Solutions · 2025 · view</span></div></div>
-      <div class="card cert reveal d1"><div class="cert-ic"><i class="fas fa-shield-halved"></i></div><div><h4 data-ar="أساسيات الأمن السيبراني">Foundations of Cybersecurity</h4><span data-ar="Google عبر Coursera · 2026">Google via Coursera · 2026</span></div></div>
-      <div class="card cert reveal d2"><div class="cert-ic"><i class="fas fa-graduation-cap"></i></div><div><h4 data-ar="بكالوريوس علوم البيانات">BSc in Data Science</h4><span data-ar="جامعة الإسكندرية · 2027">Alexandria University · expected 2027</span></div></div>
-    </div>
-  </div>
-</section>
+      <div class="cert-row">
+        <button class="cert-sm reveal" type="button" onclick="openLb('images/certificate.jpeg')">
+          <div class="cert-ic"><i class="fas fa-award"></i></div>
+          <div><h4 data-ar="مطور ويب معتمد">Certified Web Developer</h4><span data-ar="MAIM Digital Solutions · 2025">MAIM Digital Solutions · 2025</span><br><span class="view" data-ar="عرض الشهادة">View certificate</span></div>
+        </button>
+        <div class="cert-sm reveal">
+          <div class="cert-ic"><i class="fas fa-graduation-cap"></i></div>
+          <div><h4 data-ar="بكالوريوس علوم البيانات">BSc in Data Science</h4><span data-ar="جامعة الإسكندرية · 2027">Alexandria University · expected 2027</span></div>
+        </div>
+      </div>
+    </section>
 
-<!-- ================= CONTACT ================= -->
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="card cta-card spot reveal">
-      <span class="label" data-ar="تواصل">Contact</span>
-      <h2 class="cta-title"><span data-ar="لنبنِ مشروعك">Let's build your</span> <span class="hl" data-ar="القادم.">next project.</span></h2>
-      <p data-ar="أرسل لي فكرتك، وسأرد عليك بخطة واضحة وموعد تسليم.">Send me the idea and I'll come back with a clear plan and a delivery date.</p>
-      <div class="ctas">
-        <a href="https://wa.me/966570283560" target="_blank" rel="noopener" class="btn btn-accent"><i class="fab fa-whatsapp"></i> <span data-ar="راسلني على واتساب">Message on WhatsApp</span></a>
-        <a href="mailto:jedoo.abdelhady@gmail.com" class="btn btn-line"><i class="fas fa-envelope"></i> <span data-ar="البريد الإلكتروني">Email me</span></a>
+    <!-- CONTACT -->
+    <section id="contact" style="padding-bottom:40px">
+      <div class="contact reveal">
+        <span class="mono">06 · CONTACT</span>
+        <h2 data-ar="لديك مشروع في بالك؟ لنبدأ.">Have a project in mind? Let's talk.</h2>
+        <p data-ar="أرسل لي الفكرة، وسأرد عليك بخطة واضحة وسعر وموعد تسليم.">Send me the idea and I'll come back with a clear plan, a price and a delivery date.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="https://wa.me/966570283560" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span data-ar="راسلني على واتساب">Message on WhatsApp</span></a>
+          <a class="btn btn-ghost" href="mailto:jedoo.abdelhady@gmail.com"><i class="far fa-envelope"></i><span data-ar="أرسل بريداً">Send an email</span></a>
+        </div>
+        <div class="alt">
+          <a href="https://www.linkedin.com/in/abdullatif-osman-4b0932347" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i><span>LinkedIn</span></a>
+          <a href="https://github.com/jedooabdelhady" target="_blank" rel="noopener"><i class="fab fa-github"></i><span>GitHub</span></a>
+        </div>
       </div>
-      <div class="socials">
-        <a class="soc" href="https://www.linkedin.com/in/abdullatif-osman-4b0932347" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <a class="soc" href="https://github.com/jedooabdelhady" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a class="soc" href="mailto:jedoo.abdelhady@gmail.com" aria-label="Email"><i class="fas fa-at"></i></a>
-        <a class="soc" href="https://wa.me/966570283560" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <div class="foot">
+        <span>© <span id="year">2026</span> Abdullatif Abdelhady</span>
+        <a href="#top" data-ar="العودة للأعلى">Back to top</a>
       </div>
-    </div>
-  </div>
-</section>
-</main>
+    </section>
+  </main>
+</div>
 
-<footer>
-  <div class="wrap foot">
-    <span>© <span id="year">2026</span> Abdullatif Abdelhady · JEDOO</span>
-    <a href="#top" class="to-top"><span data-ar="للأعلى">Back to top</span> <i class="fas fa-arrow-up"></i></a>
-  </div>
-</footer>
+<div class="lb" id="lb">
+  <button class="x" onclick="closeLb()" aria-label="Close"><i class="fas fa-xmark"></i></button>
+  <button class="p" id="lb-prev" onclick="stepLb(-1)" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+  <img id="lb-img" src="" alt="">
+  <button class="nx" id="lb-next" onclick="stepLb(1)" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+</div>
 
 <script>
 const root=document.documentElement;
 
 /* theme */
-const themeBtn=document.getElementById('theme-btn');
-function setTheme(t){root.dataset.theme=t;themeBtn.innerHTML=t==='dark'?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';localStorage.setItem('theme',t);document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0c0c0e':'#f3f0e8';}
-setTheme(localStorage.getItem('theme')||'dark');
-themeBtn.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+const themeBtns=document.querySelectorAll('.theme-btn');
+function setTheme(t){root.dataset.theme=t;themeBtns.forEach(b=>b.innerHTML=t==='dark'?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>');
+  localStorage.setItem('pf-theme',t);document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0b1120':'#f7f6f2';}
+setTheme(localStorage.getItem('pf-theme')||'light');
+themeBtns.forEach(b=>b.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
 
 /* language */
-const langBtn=document.getElementById('lang-btn');
+const langBtns=document.querySelectorAll('.lang-btn');
 const i18n=document.querySelectorAll('[data-ar]');
 i18n.forEach(el=>el.dataset.en=el.textContent);
-const roles={en:['Full-stack web apps','AI features','Multiplayer web games','Landing pages that sell','Data dashboards'],
-             ar:['تطبيقات ويب متكاملة','ميزات ذكاء اصطناعي','ألعاب ويب جماعية','صفحات هبوط تبيع','لوحات بيانات']};
-let lang='en',roleI=0;
-const rw=document.getElementById('role-word');
-function setLang(l){lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';langBtn.textContent=l==='ar'?'EN':'AR';
-  i18n.forEach(el=>el.textContent=l==='ar'?el.dataset.ar:el.dataset.en);
-  roleI=0;rw.textContent=roles[l][0];localStorage.setItem('lang',l);}
-langBtn.onclick=()=>setLang(lang==='en'?'ar':'en');
+let lang='en';
+function setLang(l){lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';langBtns.forEach(b=>b.textContent=l==='ar'?'EN':'AR');
+  i18n.forEach(el=>el.textContent=l==='ar'?el.dataset.ar:el.dataset.en);localStorage.setItem('lang',l);}
+langBtns.forEach(b=>b.onclick=()=>setLang(lang==='en'?'ar':'en'));
 const qp=new URLSearchParams(location.search).get('lang');
 setLang(qp==='ar'||qp==='en'?qp:(localStorage.getItem('lang')||'en'));
-
-/* rotating role */
-setInterval(()=>{rw.classList.add('out');setTimeout(()=>{roleI=(roleI+1)%roles[lang].length;rw.textContent=roles[lang][roleI];
-  rw.classList.remove('out');rw.classList.add('pre');void rw.offsetWidth;rw.classList.remove('pre');},450);},2600);
 
 /* clock */
 const clockEl=document.getElementById('clock');
 const fmt=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'});
-const tick=()=>clockEl.textContent=fmt.format(new Date());tick();setInterval(tick,15000);
-
-/* nav */
-const nav=document.getElementById('nav'),links=document.getElementById('nav-links'),prog=document.getElementById('progress');
-document.getElementById('menu-btn').onclick=()=>links.classList.toggle('open');
-links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
-const secs=[...document.querySelectorAll('section[id]')];
-addEventListener('scroll',()=>{const y=scrollY,h=document.body.scrollHeight-innerHeight;
-  prog.style.width=(h>0?y/h*100:0)+'%';nav.classList.toggle('scrolled',y>30);
-  let cur='';secs.forEach(s=>{if(y>=s.offsetTop-160)cur=s.id});
-  links.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));},{passive:true});
+const tick=()=>clockEl.textContent=fmt.format(new Date())+' GMT+2';tick();setInterval(tick,15000);
 
 /* spotlight */
-document.querySelectorAll('.spot').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
-  el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');}));
+addEventListener('pointermove',e=>{root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px');},{passive:true});
+
+/* nav: active section + mobile drawer */
+const topbar=document.getElementById('topbar'),drawer=document.getElementById('drawer');
+document.getElementById('menu-btn').onclick=()=>drawer.classList.toggle('open');
+drawer.querySelectorAll('a').forEach(a=>a.onclick=()=>drawer.classList.remove('open'));
+const secs=[...document.querySelectorAll('main section[id]')];
+const navLinks=document.querySelectorAll('#side-nav a');
+function onScroll(){const y=scrollY;topbar.classList.toggle('scrolled',y>10);
+  let cur=secs[0].id;secs.forEach(s=>{if(y>=s.offsetTop-innerHeight*.35)cur=s.id});
+  if(innerHeight+y>=document.body.scrollHeight-4)cur=secs[secs.length-1].id;
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* sliders */
-document.querySelectorAll('.slider').forEach(s=>{const imgs=[...s.querySelectorAll('.slide')];if(imgs.length<2)return;let i=0;
-  const pad=n=>String(n).padStart(2,'0');
+document.querySelectorAll('.slider').forEach(s=>{const imgs=[...s.querySelectorAll('.slide')];
+  imgs.forEach(img=>img.addEventListener('click',()=>openLb(img)));
+  if(imgs.length<2)return;let i=0;const pad=n=>String(n).padStart(2,'0');
   const count=document.createElement('span');count.className='s-count';count.textContent='01 / '+pad(imgs.length);
   const ctr=document.createElement('div');ctr.className='s-nav';
   ctr.innerHTML='<button aria-label="Previous"><i class="fas fa-chevron-left"></i></button><button aria-label="Next"><i class="fas fa-chevron-right"></i></button>';
@@ -732,15 +662,8 @@ function closeLb(){lb.classList.remove('open')}
 lb.onclick=e=>{if(e.target===lb)closeLb()};
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')stepLb(1);if(e.key==='ArrowLeft')stepLb(-1);});
 
-/* filters */
-document.querySelectorAll('.chip-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
-  const f=b.dataset.filter;document.querySelectorAll('.proj').forEach(p=>{const show=f==='all'||p.dataset.cat.split(' ').includes(f);p.classList.toggle('hide',!show);if(show)p.classList.add('in');});});
-
-/* reveal + counters */
-const done=new WeakSet();
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');
-  en.target.querySelectorAll('.count').forEach(c=>{if(done.has(c))return;done.add(c);const to=+c.dataset.to;let n=0;const st=()=>{c.textContent=++n;if(n<to)setTimeout(st,900/to)};st();});
-  io.unobserve(en.target);}),{threshold:.12});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');io.unobserve(en.target);}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
