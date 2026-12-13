@@ -647,7 +647,7 @@ drawer.querySelectorAll('a').forEach(a=>a.onclick=()=>drawer.classList.remove('o
 const secs=[...document.querySelectorAll('main section[id]')];
 const navLinks=document.querySelectorAll('.top-nav a');
 function onScroll(){const y=scrollY;topbar.classList.toggle('scrolled',y>10);
-  let cur='';secs.forEach(s=>{if(y>=s.offsetTop-innerHeight*.35)cur=s.id});
+  let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<=innerHeight*.35)cur=s.id});
   if(innerHeight+y>=document.body.scrollHeight-4)cur=secs[secs.length-1].id;
   navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
